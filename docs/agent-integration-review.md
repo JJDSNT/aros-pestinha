@@ -11,3 +11,24 @@ Baselines are [agents D4](https://github.com/JJDSNT/aros-agents/blob/296a99d/doc
 | Cancel and close | D2/D4 separate terminal status from quiescence. MCP retains inbound loans until dependent work is quiescent. Inference results and partials have explicit retention. | Test cancellation, late completion and unknown post-send effects while the GUI progresses. Continue draining before release, and test missing libraries separately. |
 
 Use generated declarations or the exact documented experimental SDK. Check the D4 build profile as well as its version because D1–D3 and D4 builds can both report v4. Avoid unknown vector slots and private object fields. No blocking library defect was demonstrated. If provider discovery or activation becomes useful, evaluate the native alternatives already tracked in [MCP ISSUE-0016](https://github.com/JJDSNT/aros-mcp/blob/6a83bb9/AI_context/issues/ISSUE-0016.md).
+
+## Evidence for the aros-agents roadmap
+
+Pestinha supplies a native desktop case for the preserved research on
+continuous non-LLM behavior, perception, programming model, learning and
+persistent hosting. The following probes build on D1–D4 acceptance and
+can distinguish a missing contract from an unqualified use of an existing one.
+
+| Research question | Probe and observable result | Ownership or follow-up |
+|---|---|---|
+| Can a private agent remain responsive alongside the desktop? | Run the same character behavior directly and with D2. Drag, hide and request exit with a deferred provider stalled or a receipt held. Drive a bounded owner pump, saturate admission, observe cancellation and quiescence separately, and verify independent input progress and balanced cleanup. Compare input latency, CPU, memory and stack evidence. | Native desktop qualification for D2. Isolate whether any failure originates in dispatch fairness, the owner contract or the provider before proposing changes. |
+| What must survive application restart? | Reopen a local snapshot and recreate the live agent. Verify stable character identity, preferences and selected behavioral state. Exercise an interrupted save and recovery. Keep external effects and pending operations out of the snapshot. | Application persistence first. Cross-process discovery, attachment to the same identity, persistent hosting or restart recovery of operations require a distinct use case before promoting roadmap research. |
+| Are scalar observations and actions sufficient? | Start with events such as attention, dismissal and inactivity. If a behavior needs multiple correlated observations, timestamps or provenance, compare a bounded application context and the typed D3 path. Record the smallest trace that loses required information or forces duplicated coordination. | A possible representation gap in D1/D2. No new event or context API follows from payload shape alone. |
+| Does adaptive cognition improve a behavior? | Use D3 temporal SNN to vary how often Kitty seeks attention after repeated dismissal. Replay the same stimuli against a fixed policy. Define the expected response and recovery, record the frequency of unwanted prompts and verify reset and unavailable-provider behavior. | A research test for measurable learning. Model support remains inference-owned, with application policy and experiment inputs in Pestinha. |
+| Does a tool need per-user authorization? | Start with a useful, explicitly allowed outbound operation. For any later inbound case, identify whether the policy actually needs a verified identity for each remote caller. | D4's loopback callback lacks an authenticated remote principal. A concrete inbound requirement would need a coordinated D4/MCP contract review. |
+
+Record pinned revisions, the failing scenario or measured tradeoff,
+current semantics, attempted workaround and a proposed acceptance test
+before opening a change in a sibling project. A successful probe also
+feeds the roadmap by documenting contracts that already suffice.
+[Functional delivery roadmap](https://github.com/JJDSNT/aros-agents/blob/main/docs/delivery-roadmap.md)

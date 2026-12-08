@@ -11,4 +11,6 @@ P0 is the initial source review and proposal. The next step is maintainer review
 | P4 External capabilities | One user-meaningful typed tool path; add inbound use only when justified | Allow and deny explicitly, exercise unavailable service and post-send cancellation, preserve unknown effects and drain late receipts. Continue desktop animation and local decisions during a stall. Use qualified loopback first. |
 | P5 Integrated qualification | Hosted run matrix, sustained operation, cost and failure analysis | Compare native-only and enabled profiles. Run scripted repeated cycles and a one-hour soak, record timing and resource deltas, and triage proven library gaps with reproduction in their owners. |
 
+P2 supplies the first evidence for aros-agents through a paired direct/D2 desktop test and a restart from local state. Keep scalar representation and adaptation as separate hypotheses. [Cross-project evidence plan](agent-integration-review.md#evidence-for-the-aros-agents-roadmap)
+
 P3 and P4 can be independently tested after P2. Cross-library composition becomes relevant when both add demonstrable value. Use [build and test](build-and-test.md) to capture environment and metrics. E6 remains planned but paused behind Pestinha. MCP transport expansion, OpenCode follow-up and ABI stabilization remain deferred.
