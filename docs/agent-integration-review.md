@@ -1,0 +1,13 @@
+# Agent integration review
+
+Baselines are [agents D4](https://github.com/JJDSNT/aros-agents/blob/296a99d/docs/d4-qualification.md), [inference E5](https://github.com/JJDSNT/aros-inference/blob/117dfc0/docs/e5-qualification.md) and [MCP checkpoint](https://github.com/JJDSNT/aros-mcp/blob/6a83bb9/AI_context/current_state.md). D4 pins MCP implementation b8e30b7. E5 proves cognitive work in one D2 owner context completed while a separate MCP operation was pending.
+
+| Need | Existing contract | Pestinha verification |
+|---|---|---|
+| Identity | D1 AgentCreate, AgentStep, AgentStop and AgentDestroy manage transient agents. D2 adds bounded async members. | Application snapshot owns stable identity and restore. Current live handles have no durability contract. |
+| UI progress | AgentAsyncSignal, AgentAsyncPump, Submit, Inspect, Cancel and Release, capacity and events in agents_async.h. | Qualify fairness with timer and IDCMP, overload and resync, and continued interaction when results are retained. |
+| Cognitive state | Inference temporal SNN and state controls, InfSubmitA, InfCancel, InfGetCompletion, InfAckCompletion, InfCopyResult and InfReleaseRequest. D3 offers optional typed temporal and generation bindings. | Existing learning and persistence use bounded fixtures. Validate model compatibility, measured behavior and restore with the selected artifact. The original network has no demonstrated conversion or parity. |
+| Authority and remote tools | D2 authorization precedes D4 routing. AgentMcpOpen/Signal/Pump use the pinned MCP submit/cancel/take/release path. AgentMcpServe supports deferred provider loans. | Type mapping and result interpretation are application policy. D4 qualifies loopback with fixed local authority. The ingress callback supplies no authenticated remote principal, a concrete limitation if remote per-principal policy is later needed. |
+| Cancel and close | D2/D4 separate terminal status from quiescence. MCP retains inbound loans until dependent work is quiescent. Inference results and partials have explicit retention. | Test cancellation, late completion and unknown post-send effects while the GUI progresses. Continue draining before release, and test missing libraries separately. |
+
+Use generated declarations or the exact documented experimental SDK. Check the D4 build profile as well as its version because D1–D3 and D4 builds can both report v4. Avoid unknown vector slots and private object fields. No blocking library defect was demonstrated. If provider discovery or activation becomes useful, evaluate the native alternatives already tracked in [MCP ISSUE-0016](https://github.com/JJDSNT/aros-mcp/blob/6a83bb9/AI_context/issues/ISSUE-0016.md).
