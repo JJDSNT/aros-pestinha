@@ -1,0 +1,8 @@
+PASS seeded host/native stages=6 rates=330 max_abs=7.1054273576010019e-15
+METRIC free_before=249418192 free_model=248934864 free_session=248934864 free_released=249409776
+METRIC ticks=4000 eclock_hz=200 sync=10 sync_worst=2 async=51 async_worst=9 learning_bytes=2416
+PASS seeded sync/async replay and learned-only import with malformed-state rollback
+D3 original status=65
+D3 synthetic status=0
+PASS D3 tensor-width rejection and same-context synthetic control
+rc 0

@@ -21,3 +21,8 @@ P2 at c5fac3e passed direct, D1 and D2 comparison, persistence,
 and deferred lifecycle handling while the Workbench continues to
 process input. The maintainer accepted these results within the hosted scope. The tested path
 required no sibling library changes. [Implementation and limits](../docs/p2-agent-qualification.md)
+
+P3 first increment validated the full original model through the inference
+SDK. D3 rejected its 30-input/55-output shape at the current vector limit;
+the same context accepted a small control. Workbench cognition remains a
+next gate. [Evidence and proposed interventions](../docs/p3-cognitive-investigation.md)

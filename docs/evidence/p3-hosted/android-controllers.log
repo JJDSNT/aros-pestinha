@@ -1,0 +1,3 @@
+PASS conditioning paired=0.535596 delayed=0 extinct=0.248733
+PASS homeostasis movement drains energy, rest restores, contact reduces need
+PASS episodic dismiss preference baseline=0.100000 learned=-0.654000 restored

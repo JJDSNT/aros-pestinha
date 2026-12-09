@@ -23,3 +23,6 @@ under GPL-3.0-or-later. [License](LICENSE)
 
 P2 adds optional D1/D2 coordination while preserving the direct
 behavior. [P2 build and evidence](docs/p2-agent-qualification.md)
+
+P3 has a native topology probe and separate reference-controller tests.
+[Investigation and integration gates](docs/p3-cognitive-investigation.md)

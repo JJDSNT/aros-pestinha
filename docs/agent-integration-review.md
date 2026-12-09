@@ -61,3 +61,7 @@ sufficient in that scope. The stable local character state stayed in
 Pestinha. Cross-process identity, richer observations, forced teardown
 and non-cooperative providers remain separate questions.
 [Method](p2-agent-qualification.md) · [Native traces](evidence/p2-hosted/README.md)
+
+The P3 follow-up observed 30 inputs and 55 outputs on the native SDK
+and confirmed the D3 bound of eight entries per tensor. The small
+control opened in the same context. [P3 evidence](p3-cognitive-investigation.md)
