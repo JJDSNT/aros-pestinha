@@ -32,3 +32,9 @@ The starting environment is hosted non-SMP x86_64 AROS at cf305037adbc34dbe47cc1
 - Record guest free memory and largest block before start, at steady state and after close. Track live tasks, ports, signals and held requests where observable. Distinguish configured stack from measured high-water.
 - Compare native-only, agents, inference and MCP profiles with the same UI fixture. Exercise absent modules, malformed preferences, exhausted credits, unavailable provider, cancellation and repeated restart.
 - Record Workbench screenshots and event logs for composition and click-through. Keep independent SDKs, SMP, physical m68k, forced task death, full-path stack and secure/async TLS outside current claims.
+
+For the optional agent modes build with AGENTS_INCLUDE pointing at
+the generated D4-stage include tree. The fourth CLI argument accepts
+`direct`, `d1`, `d2` or the qualification-only `d2-probe`.
+The latter runs a synthetic deferred operation with controlled
+packet ownership. [P2 procedure and profile](p2-agent-qualification.md)

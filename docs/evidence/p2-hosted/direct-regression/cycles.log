@@ -1,0 +1,160 @@
+profile=alpha
+character=kitty execution=0 phase=81 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=400a0c60 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 1 rc 0
+profile=plain
+character=kitty execution=0 phase=83 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=5c14cacc ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 2 rc 0
+profile=alpha
+character=kitty execution=0 phase=85 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=02e75070 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 3 rc 0
+profile=plain
+character=kitty execution=0 phase=87 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=3d4c02f4 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 4 rc 0
+profile=alpha
+character=kitty execution=0 phase=89 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=19ef6680 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 5 rc 0
+profile=plain
+character=kitty execution=0 phase=91 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=35fa24ec ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 6 rc 0
+profile=alpha
+character=kitty execution=0 phase=93 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=dcccaa90 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 7 rc 0
+profile=plain
+character=kitty execution=0 phase=95 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=059c91c4 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 8 rc 0
+profile=alpha
+character=kitty execution=0 phase=97 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=807b1b20 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 9 rc 0
+profile=plain
+character=kitty execution=0 phase=99 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=8339248c ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 10 rc 0
+profile=alpha
+character=kitty execution=0 phase=101 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=4d3540d0 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 11 rc 0
+profile=plain
+character=kitty execution=0 phase=103 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=64705cb4 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 12 rc 0
+profile=alpha
+character=kitty execution=0 phase=105 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=140d4800 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 13 rc 0
+profile=plain
+character=kitty execution=0 phase=107 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=3018066c ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 14 rc 0
+profile=alpha
+character=kitty execution=0 phase=109 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=e0c76db0 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 15 rc 0
+profile=plain
+character=kitty execution=0 phase=111 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=22e409e4 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 16 rc 0
+profile=alpha
+character=kitty execution=0 phase=113 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=a79f74e0 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 17 rc 0
+profile=plain
+character=kitty execution=0 phase=115 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=c3aa334c ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 18 rc 0
+profile=alpha
+character=kitty execution=0 phase=117 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=6a7cb8f0 ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 19 rc 0
+profile=plain
+character=kitty execution=0 phase=119 offset=0 direction=1
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=7c5da0fa ticks=2
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 20 rc 0

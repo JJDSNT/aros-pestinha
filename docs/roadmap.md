@@ -21,3 +21,8 @@ E2 host comparison of the original 470 LIF neurons and 15,939 synapses.
 Qualify the original graph through the native SDK before any parity or
 resource claim. Conditioning, homeostasis and learning remain long-term
 behavioral goals. [Neural follow-up](agent-integration-review.md#original-network-follow-up-for-p3)
+
+P2's direct/D1/D2 control is qualified within the recorded hosted
+scope and ready for maintainer evaluation. Compare new changes against
+those traces and preserve the optional P3 and P4 scope.
+[Native evidence](evidence/p2-hosted/README.md)

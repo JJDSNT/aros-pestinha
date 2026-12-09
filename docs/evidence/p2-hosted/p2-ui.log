@@ -1,0 +1,17 @@
+preferences: migrated KITTY1
+profile=alpha
+character=kitty execution=3 phase=0 offset=0 direction=1
+initial=90,68 active=0
+probe tick=2 pending=1
+interaction tick=2
+probe tick=12 saturated=1
+probe tick=20 cancelled_nonquiescent=1
+probe tick=30 late_reply_quiescent_retained=1
+interaction tick=30
+probe tick=40 released=1
+probe tick=42 readmitted=1
+position=90,68 ticks=85
+input presses=2 drags=0 refresh=0 hide=0 restore=0
+trace=7bf39a83 ticks=85
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+rc 0

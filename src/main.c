@@ -12,34 +12,49 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "kitty.h"
+#include <stdint.h>
+#include "coord.h"
 
 struct Library *CyberGfxBase;
 static unsigned char frame[KITTY_WIDTH * KITTY_HEIGHT * 4];
 enum Mode { AUTO, ALPHA, PLAIN };
 struct Position { int x, y; };
+struct Snapshot { struct Position pos; struct Kitty kitty; };
 
-static struct Position load_position(const char *path)
+static struct Snapshot load_snapshot(const char *path)
 {
-    struct Position pos = { 90, 68 };
+    struct Snapshot snapshot = { {90, 68}, {.direction = 1} };
     FILE *file = fopen(path, "r");
-    if (file) {
-        char line[80], extra;
-        long x, y;
-        if (fgets(line, sizeof line, file) &&
-            sscanf(line, "KITTY1 %6ld %6ld %c", &x, &y, &extra) == 2 &&
-            fgetc(file) == EOF && x >= 0 && x <= 32767 && y >= 0 && y <= 32767) {
-            pos.x = x;
-            pos.y = y;
-        } else {
-            puts("preferences: invalid, using defaults");
+    if (!file)
+        return snapshot;
+
+    char line[100], extra;
+    long x, y, phase = 0, offset = 0, direction = 1;
+    int valid = 0;
+    if (fgets(line, sizeof line, file) && fgetc(file) == EOF) {
+        valid = sscanf(line, "KITTY2 kitty %6ld %6ld %4ld %4ld %4ld %c",
+                       &x, &y, &phase, &offset, &direction, &extra) == 5;
+        if (!valid) {
+            phase = offset = 0;
+            direction = 1;
+            valid = sscanf(line, "KITTY1 %6ld %6ld %c", &x, &y, &extra) == 2;
+            if (valid)
+                puts("preferences: migrated KITTY1");
         }
-        fclose(file);
     }
-    return pos;
+    if (valid && x >= 0 && x <= 32767 && y >= 0 && y <= 32767 &&
+        phase >= 0 && phase < 160 && offset >= -9 && offset <= 9 &&
+        (direction == 1 || direction == -1)) {
+        snapshot.pos = (struct Position){x, y};
+        snapshot.kitty = (struct Kitty){.age = phase, .x = offset, .direction = direction};
+    } else {
+        puts("preferences: invalid, using defaults");
+    }
+    fclose(file);
+    return snapshot;
 }
 
-static int save_position(const char *path, struct Position pos)
+static int save_snapshot(const char *path, struct Position pos, const struct Kitty *kitty)
 {
     char temp[264], previous[264];
     if (strlen(path) > 250)
@@ -49,7 +64,8 @@ static int save_position(const char *path, struct Position pos)
     FILE *file = fopen(temp, "w");
     if (!file)
         return 0;
-    int written = fprintf(file, "KITTY1 %d %d\n", pos.x, pos.y) > 0;
+    int written = fprintf(file, "KITTY2 kitty %d %d %u %d %d\n", pos.x, pos.y,
+        kitty->age, kitty->x, kitty->direction) > 0;
     if (fclose(file) || !written)
         return 0;
     if (rename(temp, path) == 0)
@@ -103,11 +119,16 @@ static void draw(const struct Kitty *kitty, struct Window *window, int alpha)
         window->BorderLeft, window->BorderTop, KITTY_WIDTH, KITTY_HEIGHT, RECTFMT_ARGB);
 }
 
-static int run_kitty(enum Mode mode, const char *path, unsigned limit)
+static int run_kitty(enum Mode mode, const char *path, unsigned limit, enum KittyMode execution)
 {
     struct Task *owner = FindTask(NULL);
     ULONG initial_signals = owner->tc_SigAlloc;
-    struct Position pos = load_position(path);
+    struct Snapshot snapshot = load_snapshot(path);
+    struct Position pos = snapshot.pos;
+    struct Kitty kitty = snapshot.kitty;
+    struct Coordinator *coord = NULL;
+    uint32_t trace = 2166136261u;
+    int failed = 0;
     struct MsgPort *port = CreateMsgPort();
     struct timerequest *timer = port ? (void *)CreateIORequest(port, sizeof *timer) : NULL;
     int timer_open = timer && !OpenDevice((CONST_STRPTR)TIMERNAME, UNIT_MICROHZ, &timer->tr_node, 0);
@@ -130,7 +151,15 @@ static int run_kitty(enum Mode mode, const char *path, unsigned limit)
         goto cleanup;
     printf("profile=%s\n", alpha ? "alpha" : "plain");
     fflush(stdout);
-    struct Kitty kitty = { .direction = 1 };
+    if (execution != DIRECT) {
+        coord = coord_open(&kitty, execution);
+        if (!coord) {
+            puts("agents: requested mode unavailable");
+            goto cleanup;
+        }
+    }
+    printf("character=kitty execution=%d phase=%u offset=%d direction=%d\n",
+        execution, kitty.age, kitty.x, kitty.direction);
     unsigned ticks = 0;
     int done = 0, held = 0, hidden = 0;
     int drag_x = 0, drag_y = 0;
@@ -139,18 +168,28 @@ static int run_kitty(enum Mode mode, const char *path, unsigned limit)
         !!(window->Flags & WFLG_WINDOWACTIVE));
     fflush(stdout);
     draw(&kitty, window, alpha);
+    ULONG signals = (1UL << port->mp_SigBit) |
+        (1UL << window->UserPort->mp_SigBit) | SIGBREAKF_CTRL_C;
+    if (coord)
+        signals |= coord_signal(coord);
+    int more = 0;
     while (!done) {
         timer->tr_node.io_Command = TR_ADDREQUEST;
         timer->tr_time.tv_secs = 0;
         timer->tr_time.tv_micro = 50000;
         SendIO(&timer->tr_node);
         while (!done) {
-            ULONG status = Wait((1UL << port->mp_SigBit) |
-                (1UL << window->UserPort->mp_SigBit) | SIGBREAKF_CTRL_C);
+            ULONG status = more ? SetSignal(0, signals) & signals : Wait(signals);
+            if (coord)
+                more = coord_pump(coord);
+            else
+                more = 0;
             if (status & SIGBREAKF_CTRL_C)
                 done = 1;
             struct IntuiMessage *message;
-            while ((message = (void *)GetMsg(window->UserPort))) {
+            unsigned batch = 0;
+            while (!done && batch < 8 && (message = (void *)GetMsg(window->UserPort))) {
+                ++batch;
                 ULONG kind = message->Class;
                 UWORD code = message->Code;
                 int mx = message->MouseX, my = message->MouseY;
@@ -171,10 +210,17 @@ static int run_kitty(enum Mode mode, const char *path, unsigned limit)
                         continue;
                     }
                     ++presses;
+                    if (execution == D2_PROBE) {
+                        printf("interaction tick=%u\n", ticks);
+                        fflush(stdout);
+                    }
                     held = 1;
                     drag_x = mx;
                     drag_y = my;
-                    kitty_pet(&kitty);
+                    if (coord)
+                        coord_apply(coord, PET);
+                    else
+                        kitty_apply(&kitty, PET);
                 }
                 if (kind == IDCMP_MOUSEBUTTONS && code == SELECTUP)
                     held = 0;
@@ -196,6 +242,7 @@ static int run_kitty(enum Mode mode, const char *path, unsigned limit)
                     }
                 }
             }
+            more |= batch == 8;
             if (CheckIO(&timer->tr_node))
                 break;
         }
@@ -208,13 +255,22 @@ static int run_kitty(enum Mode mode, const char *path, unsigned limit)
                     ++restores;
                 draw(&kitty, window, alpha);
             }
-            int dx = kitty_step(&kitty, held);
+            enum KittyAction action = held ? TICK_HELD : TICK_FREE;
+            int dx = coord ? coord_apply(coord, action) : kitty_apply(&kitty, action);
+            trace = (trace ^ (uint32_t)kitty.age) * 16777619u;
+            trace = (trace ^ (uint32_t)kitty.happy) * 16777619u;
+            trace = (trace ^ (uint32_t)(dx + 1)) * 16777619u;
             if (dx && !hidden && window->LeftEdge + dx >= 0 &&
                 window->LeftEdge + window->Width + dx <= screen->Width)
                 MoveWindow(window, dx, 0);
             if (!hidden)
                 draw(&kitty, window, alpha);
-            if (++ticks == limit && limit)
+            ++ticks;
+            if (coord && !coord_probe(coord, ticks)) {
+                failed = 1;
+                done = 1;
+            }
+            if (limit && ticks == limit)
                 done = 1;
         }
     }
@@ -222,12 +278,19 @@ static int run_kitty(enum Mode mode, const char *path, unsigned limit)
     printf("position=%d,%d ticks=%u\n", pos.x, pos.y, ticks);
     printf("input presses=%u drags=%u refresh=%u hide=%u restore=%u\n",
         presses, drags, refreshes, hides, restores);
-    if (save_position(path, pos))
-        result = 0;
-    else
-        puts("preferences: save failed");
+    printf("trace=%08lx ticks=%u\n", (unsigned long)trace, ticks);
+    if (!failed) {
+        if (save_snapshot(path, pos, &kitty))
+            result = 0;
+        else
+            puts("preferences: save failed");
+    }
 
 cleanup:
+    if (coord && !coord_close(coord)) {
+        puts("agents: teardown failed");
+        result = 20;
+    }
     if (window)
         CloseWindow(window);
     if (screen)
@@ -251,13 +314,14 @@ int main(int argc, char **argv)
     enum Mode mode = AUTO;
     const char *path = "ENVARC:Kitty.prefs";
     unsigned limit = 0;
+    enum KittyMode execution = DIRECT;
     if (argc > 1) {
         if (!strcmp(argv[1], "alpha"))
             mode = ALPHA;
         else if (!strcmp(argv[1], "plain"))
             mode = PLAIN;
         else if (strcmp(argv[1], "auto")) {
-            puts("Usage: Kitty [auto|alpha|plain] [prefs-file] [test-ticks]");
+            puts("Usage: Kitty [auto|alpha|plain] [prefs-file] [test-ticks] [direct|d1|d2|d2-probe]");
             return 20;
         }
     }
@@ -265,10 +329,20 @@ int main(int argc, char **argv)
         path = argv[2];
     if (argc > 3)
         limit = strtoul(argv[3], NULL, 10);
+    if (argc > 4) {
+        if (!strcmp(argv[4], "d1"))
+            execution = D1;
+        else if (!strcmp(argv[4], "d2"))
+            execution = D2;
+        else if (!strcmp(argv[4], "d2-probe"))
+            execution = D2_PROBE;
+        else if (strcmp(argv[4], "direct"))
+            return 20;
+    }
     CyberGfxBase = OpenLibrary((CONST_STRPTR)"cybergraphics.library", 0);
     if (!CyberGfxBase)
         return 20;
-    int result = run_kitty(mode, path, limit);
+    int result = run_kitty(mode, path, limit, execution);
     CloseLibrary(CyberGfxBase);
     return result;
 }

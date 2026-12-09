@@ -16,3 +16,8 @@ network, then requires native and behavior validation.
 
 Inference E5 and agents D4 remain accepted. E6 and MCP expansion remain
 paused. ISSUE-0003 stays linked to P2 and the optional P3/P4 experiments.
+
+P2's first candidate passes direct, D1 and D2 comparison, persistence,
+and deferred lifecycle handling while the Workbench continues to
+process input. It awaits maintainer acceptance. The tested path
+required no sibling library changes. [Implementation and limits](../docs/p2-agent-qualification.md)

@@ -50,3 +50,14 @@ Keep conditioning, homeostasis and episodic policy visible as separate
 comparisons. Confirm provenance before distributing any derived model
 artifact. The Android adapter provides a reference for the separation of
 these responsibilities. P1 requires no neural parity.
+
+## P2 results
+
+The hosted paired control reproduced the same deterministic behavior
+through direct, D1 and D2 dispatch. A synthetic provider held a
+separate request across presentation ticks and a real input event.
+D2 credit, cancellation, late reply, retention and quiescence were
+sufficient in that scope. The stable local character state stayed in
+Pestinha. Cross-process identity, richer observations, forced teardown
+and non-cooperative providers remain separate questions.
+[Method](p2-agent-qualification.md) · [Native traces](evidence/p2-hosted/README.md)

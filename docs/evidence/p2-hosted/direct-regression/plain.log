@@ -1,0 +1,9 @@
+preferences: migrated KITTY1
+profile=plain
+character=kitty execution=0 phase=0 offset=0 direction=1
+initial=90,68 active=0
+position=130,88 ticks=81
+input presses=1 drags=0 refresh=1 hide=1 restore=1
+trace=9bfc252b ticks=81
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+rc 0

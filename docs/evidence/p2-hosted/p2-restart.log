@@ -1,0 +1,8 @@
+profile=alpha
+character=kitty execution=2 phase=5 offset=4 direction=1
+initial=94,68 active=0
+position=94,68 ticks=1
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+trace=cbe38f8e ticks=1
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+rc 0

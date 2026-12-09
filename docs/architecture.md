@@ -29,3 +29,13 @@ loop maps native messages and timer completions to those operations.
 The Android port supports the same separation by combining a platform
 body and world with an external brain. Its Python/NumPy runtime and app
 services remain Android-specific. [Android review](android-port-review.md)
+
+## P2 implementation
+
+One owner task services a bounded IDCMP burst, the timer and the
+optional D2 reply signal. The same typed behavior actions run
+directly, via a D1 callback, or through a D2 private deferred member
+with an on-owner provider. The direct mode remains the default.
+Versioned KITTY2 snapshots store the local character key and
+behavioral state. A new transient agent is instantiated on each
+open. [Control and scope](p2-agent-qualification.md)
