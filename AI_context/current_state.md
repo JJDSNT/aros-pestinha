@@ -1,5 +1,16 @@
 # Current state
 
-P0 initial research is ready for review. This independent repository contains documents, without a binary, imported assets or runtime qualification. Begin with the [proposal](../docs/architecture.md), [roadmap](../docs/roadmap.md) and [issues](issues/README.md). After approval, the next work is the matching SDK Workbench probe and an approved or original Kitty test graphic.
+P0 was accepted. The first P1 increment runs a deterministic native Kitty
+on hosted Workbench with original provisional art. Both graphics profiles
+passed the native interaction and repeated lifecycle controls.
+[Evidence](../docs/evidence/p1-hosted/README.md) [Build and test](../docs/build-and-test.md) ·
+[Rights](issues/ISSUE-0001.md) · [Graphics](issues/ISSUE-0002.md)
 
-Inference E5 is closed on hosted x86_64. Agents D4 is accepted in its loopback scope. MCP expansion remains paused. Pestinha precedes E6, whose planned modalities are retained.
+The [Android review](../docs/android-port-review.md) pins the release
+source with the original Python brain and native Java body/world.
+P3 begins with the existing host trajectory comparison on the original
+network, then requires native and behavior validation.
+[Integration evidence](../docs/agent-integration-review.md)
+
+Inference E5 and agents D4 remain accepted. E6 and MCP expansion remain
+paused. ISSUE-0003 stays linked to P2 and the optional P3/P4 experiments.

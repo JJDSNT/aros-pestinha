@@ -32,3 +32,21 @@ current semantics, attempted workaround and a proposed acceptance test
 before opening a change in a sibling project. A successful probe also
 feeds the roadmap by documenting contracts that already suffice.
 [Functional delivery roadmap](https://github.com/JJDSNT/aros-agents/blob/main/docs/delivery-roadmap.md)
+
+## Original network follow-up for P3
+
+E2 already translated the original 470-neuron, 15,939-synapse topology
+into a transient descriptor and ran it through the C engine for 2,000
+host ticks. Given the recorded disturbances and rewards, all spikes
+and refractory counters matched and maximum membrane error was
+4.44e-16. The original topology is an external comparison input.
+The native library qualification separately exercised a synthetic model.
+[Host comparison](https://github.com/JJDSNT/aros-inference/blob/117dfc0/AI_context/research/2026-12-07-e2-host.md)
+· [Native qualification](https://github.com/JJDSNT/aros-inference/blob/117dfc0/AI_context/research/2026-12-07-e2-native.md)
+
+For P3, verify representation through the shipped inference SDK,
+hosted performance, session persistence and behavior under live stimuli.
+Keep conditioning, homeostasis and episodic policy visible as separate
+comparisons. Confirm provenance before distributing any derived model
+artifact. The Android adapter provides a reference for the separation of
+these responsibilities. P1 requires no neural parity.

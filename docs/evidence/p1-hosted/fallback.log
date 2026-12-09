@@ -1,0 +1,7 @@
+alpha: composited window unavailable
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+rc 0

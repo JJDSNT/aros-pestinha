@@ -1,4 +1,4 @@
-# Application architecture proposal
+# Application architecture
 
 ## Responsibilities
 
@@ -20,3 +20,12 @@ Disable new admission before closing. Cancel operations using the correlated ID,
 ## Optional features
 
 P1 runs with local behavior and no agent libraries. P2 uses the agent coordinator and keeps the same visible behavior without inference or MCP. P3 may add one adaptive decision under a deterministic fallback, evaluated against the same observations and limits. P4 needs a useful typed action, explicit opt-in and a narrow allowlist. Prefer a local read-only capability for the first exercise. Skip P4 feature implementation until a concrete action is accepted. No discovery, activation, arbitrary remote commands or background data collection is required for the initial character.
+
+## P1 implementation
+
+The body renders the current expression into a fixed ARGB buffer, the
+deterministic mind owns reaction and motion state, and the AROS owner
+loop maps native messages and timer completions to those operations.
+The Android port supports the same separation by combining a platform
+body and world with an external brain. Its Python/NumPy runtime and app
+services remain Android-specific. [Android review](android-port-review.md)

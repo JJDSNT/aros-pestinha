@@ -16,3 +16,9 @@ Reviewed the [reference fork](https://github.com/JJDSNT/pestinha/tree/9274909ddf
 The fork README declares GPL-3.0-or-later for its code and excludes images and text under assets/ from that declaration. The accompanying LICENSE is the GPL text. Independently inventory material under pets/ as well, including photos, memes, notes, signs, character configurations and generated props. The fact that the repository contains a file or a generator does not establish its redistribution terms. No standalone sound files were found among tracked files with the audio extensions inspected. Embedded audio and external sample rights were outside this review.
 
 The first publication uses source references and original documentation. Import no implementation, artwork or original dialogue during P0. Before reuse, record path, source revision, creator or rights holder, permission, required notices, modifications and distribution decision. A direct code adaptation would need to preserve applicable GPL terms, credits and source obligations. The new application license is a project decision to settle before implementation. Use independently authored or explicitly cleared art for Kitty and any prototype distributed outside the workbench. [Rights investigation](../AI_context/issues/ISSUE-0001.md)
+
+The [Android port review](android-port-review.md) compares the external
+0.22 release source with this desktop baseline. Android rehosts the
+original brain via a narrow adapter. Its Java presentation, gestures
+and service lifecycle are useful as architectural evidence. P1 uses
+independent C and original procedural test art.

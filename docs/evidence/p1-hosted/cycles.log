@@ -1,0 +1,120 @@
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 1 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 2 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 3 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 4 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 5 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 6 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 7 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 8 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 9 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 10 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 11 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 12 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 13 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 14 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 15 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 16 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 17 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 18 rc 0
+profile=alpha
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 19 rc 0
+profile=plain
+initial=130,88 active=0
+position=130,88 ticks=2
+input presses=0 drags=0 refresh=0 hide=0 restore=0
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+cycle 20 rc 0

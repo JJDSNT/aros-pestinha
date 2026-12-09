@@ -14,3 +14,12 @@ Use the existing public-screen and window lifecycle (LockPubScreen, OpenWindowTa
 ## Proposed comparison
 
 Build the same bounded animation and pointer test with an ordinary fallback and an alpha candidate. On the exact hosted Workbench image record driver, depth, resolution and compositor configuration. Test adjacent clicks on a second window, focus when opening, avatar drag, depth changes, refresh, hide/restore and repeated close. Repeat with composition unavailable. Record pictures plus event and ownership counters, elapsed frame timing, free memory and failure paths. Choose the desktop route after these observations. Test a separate m68k/low-depth profile before making portability claims. No application graphics experiment has been executed in this delivery.
+
+## P1 result
+
+The matched hosted Workbench produced a visible alpha surface, distinct
+hit routing, drag, hide/restore and clean close. An ordinary Intuition
+window passed the paired comparison with a visible opaque background.
+P1 chooses the composited profile when an alpha candidate obtains a
+composited layer and uses the conventional profile as fallback.
+[Native evidence and captures](evidence/p1-hosted/README.md)

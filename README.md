@@ -1,8 +1,11 @@
 # AROS Pestinha
 
-AROS Pestinha is a proposed native desktop companion and reference application for the AROS agent infrastructure. Kitty is the working character concept. The application will use native desktop facilities and adopt agent coordination, inference and external tools where each helps the character.
+AROS Pestinha is a native desktop-companion project and reference application for the AROS agent infrastructure. Kitty is the working character concept. The application will use native desktop facilities and adopt agent coordination, inference and external tools where each helps the character.
 
-This repository contains the P0 investigation and initial proposal. It currently ships documentation. The first executable is subject to review of this proposal.
+P0 was accepted. P1 introduces a deterministic Kitty for hosted x86_64
+Workbench with independently drawn provisional art, animation, drag,
+a click reaction and saved position. It runs without agents.library,
+inference.library or mcp.library. See [build and test](docs/build-and-test.md) and the [Workbench captures](docs/evidence/p1-hosted/README.md).
 
 - [Architecture](docs/architecture.md) and [incremental roadmap](docs/roadmap.md)
 - [Original Pestinha source review and provenance](docs/original-pestinha-review.md)
@@ -11,3 +14,9 @@ This repository contains the P0 investigation and initial proposal. It currently
 - [Development handoff](AI_context/current_state.md) and [open investigations](AI_context/issues/README.md)
 
 The original [Pestinha](https://github.com/mille-okws/pestinha) and the [reference fork](https://github.com/JJDSNT/pestinha) are credited as the sources of the interaction and architecture research. This independent repository starts with its own documentation and history. Distribution rights for original character material and Kitty artwork are tracked separately.
+
+The [duOCELOT Android port](https://github.com/duOCELOT/pestinha-duOCELOT)
+is a second technical reference. Its platform and original brain split
+informs the [Android port review](docs/android-port-review.md).
+The independent code and provisional Kitty art in body.c are licensed
+under GPL-3.0-or-later. [License](LICENSE)

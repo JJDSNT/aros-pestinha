@@ -1,6 +1,6 @@
 # Roadmap
 
-P0 is the initial source review and proposal. The next step is maintainer review. The order below preserves an executable baseline at each subsequent increment.
+P0 was accepted. The first P1 increment passed the hosted x86_64 graphics and lifecycle controls under ISSUE-0001 and ISSUE-0002. [Qualification](evidence/p1-hosted/README.md) The order below preserves an executable baseline at each subsequent increment.
 
 | Stage | Deliverable | Acceptance |
 |---|---|---|
@@ -14,3 +14,10 @@ P0 is the initial source review and proposal. The next step is maintainer review
 P2 supplies the first evidence for aros-agents through a paired direct/D2 desktop test and a restart from local state. Keep scalar representation and adaptation as separate hypotheses. [Cross-project evidence plan](agent-integration-review.md#evidence-for-the-aros-agents-roadmap)
 
 P3 and P4 can be independently tested after P2. Cross-library composition becomes relevant when both add demonstrable value. Use [build and test](build-and-test.md) to capture environment and metrics. E6 remains planned but paused behind Pestinha. MCP transport expansion, OpenCode follow-up and ABI stabilization remain deferred.
+
+The [Android port review](android-port-review.md) reinforces separate
+body, mind and environment contracts. In P3, start with the existing
+E2 host comparison of the original 470 LIF neurons and 15,939 synapses.
+Qualify the original graph through the native SDK before any parity or
+resource claim. Conditioning, homeostasis and learning remain long-term
+behavioral goals. [Neural follow-up](agent-integration-review.md#original-network-follow-up-for-p3)

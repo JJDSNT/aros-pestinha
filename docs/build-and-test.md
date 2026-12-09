@@ -1,6 +1,30 @@
 # Build and test baseline
 
-P0 contains source inspection and documents. No Pestinha binary or runtime trace exists. Use a standalone C cross-build for the first probe, with no mandatory Python, Qt, NumPy, network or model assets.
+Build the standalone P1 executable with the matched SDK:
+
+```sh
+export AROS_CC=/path/to/x86_64-aros-gcc
+export AROS_DEVELOPER=/path/to/AROS/Developer
+sh scripts/build.sh
+```
+
+Stage build/Kitty in C: on a writable scratch image. From an AROS shell,
+run `C:Kitty auto` for composition with a conventional fallback, or
+select `alpha` or `plain` explicitly. Left-click for a reaction, drag the
+body in alpha mode or the title bar in plain mode. Middle click or H
+requests a two-second hide. Use the close control in either profile, or Escape while focused. The default
+position file is ENVARC:Kitty.prefs. A second argument selects a scratch
+preferences file. A third argument is an optional test tick limit.
+
+Run the paired Xvfb control on a fresh copy of the same hosted Workbench
+image. The runner writes the scratch startup and creates a new evidence
+directory. It expects an 800×600 Workbench at display origin.
+
+```sh
+xvfb-run -a -s "-screen 0 1024x768x24 -nolisten tcp" \
+    sh tests/workbench.sh /path/to/scratch-AROS /path/to/new-evidence
+```
+
 
 The starting environment is hosted non-SMP x86_64 AROS at cf305037adbc34dbe47cc1777f2a560eda58232d, GCC 10.5.0 targeting x86_64-aros, and the matching Developer tree used for D4/E5. Check -dumpmachine, -dumpfullversion and -print-file-name=startup.o, with explicit --sysroot for the image SDK. Stage into a disposable hosted Workbench tree and record source, image, SDK, driver, executable and runtime settings. [Matched SDK control](https://github.com/JJDSNT/aros-inference/blob/117dfc0/docs/e5-failure-investigation.md)
 

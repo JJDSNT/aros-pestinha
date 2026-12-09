@@ -1,0 +1,6 @@
+profile=plain
+initial=90,68 active=0
+position=130,88 ticks=76
+input presses=1 drags=0 refresh=1 hide=1 restore=1
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+rc 0

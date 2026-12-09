@@ -1,0 +1,7 @@
+preferences: invalid, using defaults
+profile=alpha
+initial=90,68 active=0
+position=143,95 ticks=86
+input presses=1 drags=1 refresh=0 hide=1 restore=1
+closed window/screen/timer/request/port signals_balanced=1 rc=0
+rc 0
