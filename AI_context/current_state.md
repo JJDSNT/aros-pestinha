@@ -1,6 +1,8 @@
 # Current state
 
-P0 was accepted. The first P1 increment runs a deterministic native Kitty
+P0 and P1 are accepted. P1 qualification is limited to hosted x86_64.
+P2 is authorized under ISSUE-0003, using the direct P1 behavior as its
+control. P1 runs a deterministic native Kitty
 on hosted Workbench with original provisional art. Both graphics profiles
 passed the native interaction and repeated lifecycle controls.
 [Evidence](../docs/evidence/p1-hosted/README.md) [Build and test](../docs/build-and-test.md) ·

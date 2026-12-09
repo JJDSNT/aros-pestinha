@@ -1,5 +1,7 @@
 # P1 hosted Workbench qualification
 
+The maintainer accepted P1 at 24ef733 within the scope documented here.
+
 The native Kitty used GCC 10.5.0 targeting x86_64-aros with explicit
 Developer sysroot matching AROS cf305037adbc34dbe47cc1777f2a560eda58232d.
 The hosted guest used 256 MiB, the X11 HIDD and an 800×600 Workbench

@@ -1,6 +1,6 @@
 # Roadmap
 
-P0 was accepted. The first P1 increment passed the hosted x86_64 graphics and lifecycle controls under ISSUE-0001 and ISSUE-0002. [Qualification](evidence/p1-hosted/README.md) The order below preserves an executable baseline at each subsequent increment.
+P0 was accepted. P1 was accepted within its hosted x86_64 qualification scope. P2 is authorized under ISSUE-0003. The P1 increment passed the hosted x86_64 graphics and lifecycle controls under ISSUE-0001 and ISSUE-0002. [Qualification](evidence/p1-hosted/README.md) The order below preserves an executable baseline at each subsequent increment.
 
 | Stage | Deliverable | Acceptance |
 |---|---|---|
