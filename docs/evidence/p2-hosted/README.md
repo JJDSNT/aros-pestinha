@@ -1,5 +1,7 @@
 # P2 hosted evidence
 
+The maintainer accepted P2 at c5fac3e within the hosted scope below.
+
 The Workbench experiment used the [P1 matched image](../p1-hosted/README.md)
 and agents.library v4 from the accepted D4 hosted build at 4e9bdb9.
 The experiment used its D1/D2 vectors. Neither inference.library nor

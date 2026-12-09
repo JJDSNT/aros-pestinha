@@ -1,8 +1,8 @@
 # Current state
 
 P0 and P1 are accepted. P1 qualification is limited to hosted x86_64.
-P2 is authorized under ISSUE-0003, using the direct P1 behavior as its
-control. P1 runs a deterministic native Kitty
+P2 is accepted in the documented hosted profile. P3 is authorized under
+ISSUE-0003, with deterministic behavior retained as control and fallback. P1 runs a deterministic native Kitty
 on hosted Workbench with original provisional art. Both graphics profiles
 passed the native interaction and repeated lifecycle controls.
 [Evidence](../docs/evidence/p1-hosted/README.md) [Build and test](../docs/build-and-test.md) ·
@@ -17,7 +17,7 @@ network, then requires native and behavior validation.
 Inference E5 and agents D4 remain accepted. E6 and MCP expansion remain
 paused. ISSUE-0003 stays linked to P2 and the optional P3/P4 experiments.
 
-P2's first candidate passes direct, D1 and D2 comparison, persistence,
+P2 at c5fac3e passed direct, D1 and D2 comparison, persistence,
 and deferred lifecycle handling while the Workbench continues to
-process input. It awaits maintainer acceptance. The tested path
+process input. The maintainer accepted these results within the hosted scope. The tested path
 required no sibling library changes. [Implementation and limits](../docs/p2-agent-qualification.md)
