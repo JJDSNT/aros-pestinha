@@ -26,7 +26,13 @@ The following shortlist records the latest research's reported author-page licen
 | Cute Kitty Animated Set | https://opengameart.org/content/cute-kitty-animated-set | CC0 | Four animation groups |
 | Cozy Cat & Dog Companions | https://bobkingg.itch.io/cozy-cat-dog-companions-sprites-pack | CC0 | Walking and idle; four feline variants; reported AI-assisted artwork, verify provenance |
 
-Prioritize Pip and LuizMelo, followed by pzUH and Zeenaz. CC BY assets require attribution, license notice and indication of changes; preserve asset-specific licensing separately from application code. CC0 provenance must also be recorded. Do not assume that a free download or a software license covers bundled artwork. Character identity references above are not cleared assets.
+| PixelPets | https://github.com/JOhnsonKC201/pixelpets | MIT (reported for code, art and sound; verify scope) | Desktop pet, 14 feline coats, procedural animation, cursor/typing/petting reactions, browser demo |
+| Neco | https://github.com/winebarrel/Neco | CC0 code; public-domain sprites reported | Classic Oneko lineage; cursor pursuit, grooming, sleep and startle; verify historical sprite provenance |
+| Bragorn Pixel Cat Animation Set — free preview only | https://bragorn.itch.io/pixel-cat-animation-set | CC BY 4.0 | FreePreviewPack.zip: idle 8 frames, walk 32, jump 5 or 8 (author page inconsistent); PNG/Aseprite; exclude paid premium |
+| CazBee Kitty | https://caz-bee.itch.io/kitty | CC0 | 32x32, four actions (idle, walk, jump, fall) in two directions, eight rows; PNG/Aseprite |
+| Maze.Bit.Boutique 16-Bit Kitty Free | https://mxmaze.itch.io/16-bit-kitty-free | CC BY 4.0 (reported) | Four sequences: idle, walk, sit, sleep; verify archive |
+
+Prioritize Pip and LuizMelo, and investigate PixelPets as a competing functional reference, followed by pzUH and Zeenaz. The Bragorn and CazBee author pages were rechecked on 2026-12-09; other new entries retain preliminary reported license status. No visual inspection of original animations or archive audit has been completed. Neco and PixelPets require explicit asset-level provenance checks before import. CC BY assets require attribution, license notice and indication of changes; preserve asset-specific licensing separately from application code. CC0 provenance must also be recorded. Do not assume that a free download or a software license covers bundled artwork. Character identity references above are not cleared assets.
 
 ## Proposed animation vocabulary (36 sequences, not requirements)
 
