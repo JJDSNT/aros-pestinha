@@ -9,26 +9,24 @@ Kitty is the AROS mascot created by Eric Schwartz, not Sanrio's Hello Kitty. The
 - https://cartoonspace.net/the-aros-kitty/ — secondary artistic interpretation.
 - https://commons.wikimedia.org/wiki/File:AROS_Dark_Kitty.png — candidate original-art reference; verify provenance and derivative rights.
 
-## Candidate inventory
+## Candidate inventory — free and libre assets only
 
-The maintainer specifically liked LorePixel, Pip, and an image repeatedly displayed for Elthen, Carysaurus and Spacebyowen. The latter image's true source is unresolved; retain all three links. Previous search previews were unreliable and are not evidence of asset identity. Inspect official previews and original files before making visual comparisons. Counts and license descriptions below are preliminary leads from the conversation, not an audited inventory.
+Admission requires a zero-cost download (optional donations allowed) and explicit permission to use, modify and redistribute the original and modified assets in a public open-source repository. Paid packages, restrictive licenses and unconfirmed licenses are excluded from the active inventory. The maintainer's preferred eligible candidate is Pip. The previously repeated preview remains unidentified; do not treat it as evidence or admit an unidentified asset.
 
-| Candidate | Reference | Research value |
-|---|---|---|
-| LorePixel (E, preferred) | https://lorepixel.itch.io/pixel-art-cat | Reported 12 animations, multiple coats/tails, sprite sheets and JSON; verify modified-asset redistribution |
-| Pip (G, preferred) | https://emirhan-kilic.itch.io/aseprite-mcp/devlog/1797865/pip-the-pixel-art-cat-add-an-animated-desktop-pet-to-a-web-page | Reported 18 behaviors, 92 frames, five coats, Aseprite and Shimeji resources, CC BY 4.0; inspect actual archive and license |
-| Elthen | https://elthen.itch.io/2d-pixel-art-cat-sprites | Unresolved repeated-preview candidate |
-| Carysaurus | https://carysaurus.itch.io/white-cat-sprites | Unresolved repeated-preview candidate |
-| Spacebyowen | https://spacebyowen.itch.io/cute-pixel-pets | Unresolved repeated-preview candidate; animation metadata |
-| LuizMelo | https://luizmelo.itch.io/pet-cat-pack | Natural feline movements; reported CC0 |
-| Shepardskin | https://opengameart.org/content/cat-sprites | Retro locomotion; reported CC0 |
-| Segel | https://opengameart.org/content/tiny-kitten-game-sprite | Compact mascot; reported CC0 |
-| Last Tick | https://last-tick.itch.io/animated-pixel-cats-64x64 | Rich animation set; verify terms |
-| IvoryRed | https://ivoryred.itch.io/animated-cats | Feline behavior reference; verify terms |
-| Misha & Mars | https://jayp-tru.itch.io/misha-mars | Biped/quadruped transitions |
-| LunaPet | https://qing1607gmailcom.itch.io/chibi-cat-girl-sprite-pack | Humanoid desktop character reference |
-| Snug | https://snugmeadow.itch.io/snug-sprite-pack | Smooth cartoon reference |
-| Shimeji-ee | https://github.com/Kilkakon/Shimeji-Desktop-Pet | Desktop physics and pose conventions; verify exact upstream and assets |
+The following shortlist records the latest research's reported author-page license and animation counts, pending independent verification against the actual downloads. No asset is cleared for import until provenance, license and attribution have been checked.
+
+| Candidate | Reference | Reported license | Research value |
+|---|---|---|---|
+| Pip (preferred) | https://emirhan-kilic.itch.io/aseprite-mcp/devlog/1797865/pip-the-pixel-art-cat-add-an-animated-desktop-pet-to-a-web-page | CC BY 4.0 | 18 behaviors, 92 frames, five coats, editable Aseprite source, GIFs and desktop interaction |
+| LuizMelo Pet Cats Pack | https://luizmelo.itch.io/pet-cat-pack | CC0 | 12 sequences, six cats; natural feline behavior |
+| pzUH Cat & Dog | https://opengameart.org/content/cat-dog-free-sprites | CC0 | Eight states per character; cartoon PNG sequences |
+| Segel Tiny Kitten | https://opengameart.org/content/tiny-kitten-game-sprite | CC0 | Six animations; jumping and falling |
+| Shepardskin Cat Sprites | https://opengameart.org/content/cat-sprites | CC0 | Walking and running; animated previews |
+| Zeenaz Free Pixel Animation Cat | https://zeenaz.itch.io/free-pixel-animation-cat-6-loops | CC0 | Six loops, 16x16; emotional reactions |
+| Cute Kitty Animated Set | https://opengameart.org/content/cute-kitty-animated-set | CC0 | Four animation groups |
+| Cozy Cat & Dog Companions | https://bobkingg.itch.io/cozy-cat-dog-companions-sprites-pack | CC0 | Walking and idle; four feline variants; reported AI-assisted artwork, verify provenance |
+
+Prioritize Pip and LuizMelo, followed by pzUH and Zeenaz. CC BY assets require attribution, license notice and indication of changes; preserve asset-specific licensing separately from application code. CC0 provenance must also be recorded. Do not assume that a free download or a software license covers bundled artwork. Character identity references above are not cleared assets.
 
 ## Proposed animation vocabulary (36 sequences, not requirements)
 
@@ -46,8 +44,8 @@ The original Pestinha review documents motion, sleep, protest, mischief, play, e
 ## Next research increment
 
 1. Obtain official previews and, where permitted, archives for preferred candidates. Record source revision/version, creator, exact license, attribution, redistribution and derivative terms per item. Do not import unlicensed assets.
-2. Produce a contact sheet of actual frames with source labels, not generic search images. Identify the repeated preview if possible; ask maintainer for screenshot if necessary.
-3. Inventory Pip's actual animation names, frames, timing, anchors, dimensions, loop/transition semantics and variants. Compare against LorePixel and original Pestinha source (body/mind/world and motor outputs), Android port and native implementation. Mark confirmed, missing and unknown separately.
+2. Produce a contact sheet of actual frames with source labels, not generic search images. Identify the repeated preview only if its source can satisfy the admission criteria; ask maintainer for screenshot if necessary.
+3. Inventory Pip's actual animation names, frames, timing, anchors, dimensions, loop/transition semantics and variants. Compare against LuizMelo and original Pestinha source (body/mind/world and motor outputs), Android port and native implementation. Mark confirmed, missing and unknown separately.
 4. Map cognitive outputs to application actions and presentation states; distinguish an action, an emotional state and a transition. Avoid assuming one neural output equals one animation.
 5. Evaluate a native C animation player with transparent frames, stable anchors/hit regions, independent animation timing and bounded memory. No Raylib dependency required. Compare sprite sizes and decoded memory; preserve procedural fallback and existing Workbench qualification.
 6. Present visual alternatives to maintainer before choosing style, anatomy, resolution or importing artwork. Consider original art inspired by movement references if licensing prevents reuse.
