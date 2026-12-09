@@ -76,7 +76,10 @@ a new visible action accidentally.
    credit, retention and quiescence guarantees. Reuse the same model and
    compare all rates against the direct native baseline. A projection
    down to eight inputs or outputs changes the model's observable
-   contract and would require separate justification.
+   contract and would require separate justification. Compare the existing
+   inline layout with bounded per-model slot storage reserved at open.
+   Measure small-model and generation costs before selecting the layout.
+   [D3 storage alternatives and lifecycle criteria](https://github.com/JJDSNT/aros-agents/blob/d49de2a/docs/d3-pestinha-follow-up.md)
 2. Run a native timed trace with a fixed sequence of presses, drag,
    attention and inactivity. Compare the deterministic fallback and
    adaptive proposals under the same inputs, including missing model,
